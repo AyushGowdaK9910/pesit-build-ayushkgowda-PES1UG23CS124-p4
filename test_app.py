@@ -38,6 +38,11 @@ class ServiceabilityTest(unittest.TestCase):
         s, b = self.get(pincode="560023", cod_amount="100")
         self.assertFalse(b["serviceable"]); self.assertFalse(b["cod_allowed"])
 
+    def test_not_serviceable_hides_max_cod(self):
+        # CSV has max_cod=25000 for 560023, but we don't deliver there
+        s, b = self.get(pincode="560023", cod_amount="500")
+        self.assertIsNone(b["max_cod"])
+
     def test_unknown_pincode(self):
         s, b = self.get(pincode="560034", cod_amount="1200")
         self.assertEqual(s, 200)

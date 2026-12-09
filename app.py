@@ -108,12 +108,13 @@ def check(table, pincode_raw, amount_raw):
         return 200, body
 
     body["city"] = rec["city"]
-    body["max_cod"] = _num(rec["max_cod"])
 
     if not rec["serviceable"]:
+        # max_cod stays None: a COD limit is meaningless where we don't deliver
         body["reason"] = "We do not deliver to this pincode"
         return 200, body
     body["serviceable"] = True
+    body["max_cod"] = _num(rec["max_cod"])
 
     if not rec["cod_enabled"]:
         body["reason"] = "Cash on delivery is not available for this pincode"
